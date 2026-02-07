@@ -1,0 +1,12 @@
+[Unit]
+Description=Kanata Service
+Requires=local-fs.target
+After=local-fs.target
+
+[Service]
+ExecStartPre=/usr/bin/modprobe uinput
+ExecStart=/home/linuxbrew/.linuxbrew/bin/kanata -c %h/.config/kanata/default.kbd
+Restart=no
+
+[Install]
+WantedBy=sysinit.target
