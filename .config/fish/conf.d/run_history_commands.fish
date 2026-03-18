@@ -1,15 +1,10 @@
 if status is-interactive
-    function __replace_k_abbr --on-event fish_postexec -d "Replaces the k abbreviation after every execution"
-        # argv is the just executed commandline
-        set argv (string trim $argv)
-
-        # Just repeating the old command, dont override k
-        if test "$argv" = "$history[1]"
-            return
-        end
-        abbr -g k "$argv"
-        abbr -g kk "$history[1]"
-        abbr -g rr "set prevout ($argv)
-and"
+    function last_history_item
+        echo $history[1]
     end
+    function last_history_item_2
+        echo $history[2]
+    end
+    abbr -a k --position anywhere --function last_history_item
+    abbr -a kk --position anywhere --function last_history_item_2
 end

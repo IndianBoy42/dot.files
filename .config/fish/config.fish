@@ -10,6 +10,7 @@ set -gx TERMINAL $TERM
 
 fish_add_path $FISH_CONFIG_DIR/conf.d/bin/
 fish_add_path ~/.bun/bin
+fish_add_path ~/.cargo/bin
 
 ##################################
 # functions / abbrs / settings
@@ -35,6 +36,8 @@ abbr rgl 'rg -C3'
 abbr rge 'rg -Suu'
 abbr fde 'fd -uu'
 
+abbr 4DIRS --set-cursor=! "$(string join \n -- 'for dir in */' 'cd $dir' '!' 'cd ..' 'end')"
+
 # pueue is really cool
 abbr pu pueue
 abbr pusts pueue status
@@ -50,41 +53,23 @@ abbr yaddconfigs yadm add --update ~/.config/
 abbr yaddinstall yadm add ~/install-system.sh/
 abbr yaddupdate yadm add --update ~
 
-alias yalo 'yadm enter git forgit log'
-alias yadf 'yadm enter git forgit diff'
-alias yadd 'yadm enter git forgit add'
-alias yarh 'yadm enter git forgit reset_head'
-alias yai 'yadm enter git forgit ignore'
-alias yacf 'yadm enter git forgit checkout_file'
-alias yacb 'yadm enter git forgit checkout_branch'
-alias yabd 'yadm enter git forgit branch_delete'
-alias yact 'yadm enter git forgit checkout_tag'
-alias yaco 'yadm enter git forgit checkout_commit'
-alias yarc 'yadm enter git forgit revert_commit'
-alias yaclean 'yadm enter git forgit clean'
-alias yass 'yadm enter git forgit stash_show'
-alias yasp 'yadm enter git forgit stash_push'
-alias yacp 'yadm enter git forgit cherry_pick'
-alias yarb 'yadm enter git forgit rebase'
-alias yabl 'yadm enter git forgit blame'
-alias yafu 'yadm enter git forgit fixup'
+abbr oc opencode
 
-# ghcup-env
-set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME
-test -f ~/.ghcup/env
-and fish_add_path ~/.cabal/bin ~/.ghcup/bin
+abbr devc devcontainer
+
+abbr -a rm trash-put
 
 # super short cargo abbreviations
 abbr cg cargo
-abbr cgcl "cargo clean"
-abbr cgr "cargo r"
-abbr cgrr "cargo r --release"
-abbr cgc "cargo check"
-abbr cgt "cargo test"
-abbr cgb "cargo build"
-abbr cgbr "cargo build --release"
-abbr cgbe "cargo bench"
-abbr cgwc "cargo watch -x check --clear"
+abbr --command cargo cl "cargo clean"
+abbr --command cargo r "cargo r"
+abbr --command cargo rr "cargo r --release"
+abbr --command cargo c "cargo check"
+abbr --command cargo t "cargo test"
+abbr --command cargo b "cargo build"
+abbr --command cargo br "cargo build --release"
+abbr --command cargo be "cargo bench"
+abbr --command cargo wc "cargo watch -x check --clear"
 abbr BT "RUST_BACKTRACE=1"
 # set -gx CARGO_BUILD_TARGET x86_64-unknown-linux-musl
 
@@ -280,7 +265,6 @@ abbr paste wl-paste
 
 abbr flathub flatpak install --or-update flathub
 abbr remake 'make clean && make'
-
 
 ulimit -Sn (ulimit -Hn)
 
